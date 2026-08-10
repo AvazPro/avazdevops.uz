@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaz Fayzullayev — DevOps Engineer</title>
+  <meta name="description"
+    content="Avaz Fayzullayev — DevOps yo'nalishida ishlaydigan muhandis. CI/CD, konteynerlash, orkestratsiya va bulutli infratuzilma bo'yicha portfolio.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ============ PIPELINE NAV ============ -->
+  <header class="pipeline-nav" id="top">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo">
+        <span class="bracket">&lt;</span>avaz.dev<span class="bracket">/&gt;</span>
+      </a>
+      <nav class="pipeline-stages" aria-label="Asosiy navigatsiya">
+        <a href="#about" data-stage="build"><span class="stage-dot"></span>BUILD</a>
+        <a href="#skills" data-stage="test"><span class="stage-dot"></span>TEST</a>
+        <a href="#projects" data-stage="release"><span class="stage-dot"></span>RELEASE</a>
+        <a href="#experience" data-stage="deploy"><span class="stage-dot"></span>DEPLOY</a>
+        <a href="#contact" data-stage="monitor"><span class="stage-dot"></span>MONITOR</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menyuni ochish" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="terminal-window" role="img" aria-label="Terminal oynasi: whoami buyrug'i natijasi">
+          <div class="terminal-titlebar">
+            <div class="terminal-dots"><span></span><span></span><span></span></div>
+            <span class="terminal-path">avaz@devops-node:~$</span>
+          </div>
+          <div class="terminal-body">
+            <p class="term-line"><span class="prompt">$</span> <span class="typed-cmd" id="typedCmd"></span><span
+                class="cursor" id="cursor">▌</span></p>
+            <div class="term-output" id="termOutput" hidden>
+              <p><span class="key">name</span>: Avaz Fayzullayev</p>
+              <p><span class="key">role</span>: DevOps Engineer (Junior → Mid)</p>
+              <p><span class="key">focus</span>: CI/CD, Containers, IaC, Cloud</p>
+              <p><span class="key">status</span>: <span class="badge badge-green">available_for_work</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-text">
+          <p class="eyebrow"># infratuzilmani kod bilan boshqaraman</p>
+          <h1>Avaz Fayzullayev</h1>
+          <p class="hero-role">DevOps yo'nalishida ta'lim olayotgan muhandis</p>
+          <p class="hero-desc">
+            Ilovalarni qurish, sinash va joylashtirish jarayonlarini avtomatlashtiraman.
+            Docker, Kubernetes, CI/CD pipeline va Infrastructure as Code bilan ishlayman —
+            maqsadim: barqaror, takrorlanuvchi va o'lchovli infratuzilma qurish.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">./loyihalarni_korish.sh</a>
+            <a href="#contact" class="btn btn-ghost">Bog'lanish</a>
+          </div>
+          <div class="hero-badges">
+            <span class="ci-badge"><span class="ci-dot ci-pass"></span> build: passing</span>
+            <span class="ci-badge"><span class="ci-dot ci-pass"></span> uptime: 99.9%</span>
+            <span class="ci-badge"><span class="ci-dot ci-warn"></span> learning: always_on</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ============ BUILD / ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="section-inner">
+        <p class="stage-label">STAGE 01 — BUILD</p>
+        <h2 class="section-title">Men haqimda</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              Men DevOps yo'nalishida bilim va tajriba orttirib boruvchi muhandisman.
+              Dasturiy ta'minotni qurish, sinovdan o'tkazish va production muhitiga
+              xavfsiz yetkazish jarayonlarini avtomatlashtirish meni eng ko'p qiziqtiradigan soha.
+            </p>
+            <p>
+              Linux tizimlari, konteynerlash texnologiyalari, CI/CD pipeline'lar va bulutli
+              platformalar bilan amaliy loyihalar ustida ishlayman. Har bir loyihada kodni
+              infratuzilma sifatida (Infrastructure as Code) yozishga, jarayonlarni
+              takrorlanuvchi va monitoring qilinadigan holatga keltirishga harakat qilaman.
+            </p>
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <span class="mini-stat-num">10+</span>
+                <span class="mini-stat-label">amaliy loyiha</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-num">6+</span>
+                <span class="mini-stat-label">o'rganilgan texnologiya</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-num">24/7</span>
+                <span class="mini-stat-label">o'rganishga tayyor</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-log">
+            <div class="log-header">
+              <span class="terminal-dots"><span></span><span></span><span></span></span>
+              <span>~/about.log</span>
+            </div>
+            <pre class="log-body"><code><span class="log-time">[INFO]</span> Yo'nalish: DevOps Engineering
+<span class="log-time">[INFO]</span> Ta'lim: DevOps yo'nalishi / School 21
+<span class="log-time">[INFO]</span> Tillar: O'zbek, Rus, Ingliz
+<span class="log-time">[INFO]</span> Manzil: Samarqand, O'zbekiston
+<span class="log-time">[OK]</span>   Komandada ishlash: yoqilgan
+<span class="log-time">[OK]</span>   Muammo yechish: yoqilgan
+<span class="log-time">[OK]</span>   Doimiy o'rganish: yoqilgan</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEST / SKILLS ============ -->
+    <section class="section section-alt" id="skills">
+      <div class="section-inner">
+        <p class="stage-label">STAGE 02 — TEST</p>
+        <h2 class="section-title">Ko'nikmalar to'plami</h2>
+        <p class="section-sub">Har bir kategoriya — infratuzilma pipeline'ining bir bosqichi</p>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">◧</span>
+              <h3>Konteynerlash</h3>
+            </div>
+            <div class="tags">
+              <span class="tag">Docker</span>
+              <span class="tag">Docker Compose</span>
+              <span class="tag">Podman</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">⌘</span>
+              <h3>Orkestratsiya</h3>
+            </div>
+            <div class="tags">
+              <span class="tag">Kubernetes</span>
+              <span class="tag">Helm</span>
+              <span class="tag">K3s</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">↻</span>
+              <h3>CI / CD</h3>
+            </div>
+            <div class="tags">
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">GitLab CI</span>
+              <span class="tag">Jenkins</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">▤</span>
+              <h3>Infrastructure as Code</h3>
+            </div>
+            <div class="tags">
+              <span class="tag">Terraform</span>
+              <span class="tag">Ansible</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">☁</span>
+              <h3>Bulutli platformalar</h3>
+            </div>
+            <div class="tags">
+              <span class="tag">AWS</span>
+              <span class="tag">Google Cloud</span>
+              <span class="tag">Yandex Cloud</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">⛭</span>
+              <h3>Monitoring</h3>
+            </div>
+            <div class="tags">
+              <span class="tag">Prometheus</span>
+              <span class="tag">Grafana</span>
+              <span class="tag">ELK Stack</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">▢</span>
+              <h3>Operatsion tizimlar</h3>
+            </div>
+            <div class="tags">
+              <span class="tag">Linux</span>
+              <span class="tag">Bash</span>
+              <span class="tag">Nginx</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">⌥</span>
+              <h3>Skriptlash</h3>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Bash</span>
+              <span class="tag">Git</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RELEASE / PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="section-inner">
+        <p class="stage-label">STAGE 03 — RELEASE</p>
+        <h2 class="section-title">Loyihalar</h2>
+        <p class="section-sub">Har bir loyiha — o'z pipeline holati bilan</p>
+
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <div class="project-card-top">
+              <span class="repo-icon">⌥</span>
+              <span class="project-status status-deployed">deployed</span>
+            </div>
+            <h3>ci-cd-pipeline-demo</h3>
+            <p>
+              GitHub Actions yordamida to'liq CI/CD pipeline: kodni tekshirish,
+              test qilish, Docker image yig'ish va serverga avtomatik joylashtirish.
+            </p>
+            <div class="tags tags-sm">
+              <span class="tag">Docker</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">Bash</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link">GitHub →</a>
+              <a href="#" class="proj-link">Demo →</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card-top">
+              <span class="repo-icon">⌥</span>
+              <span class="project-status status-deployed">deployed</span>
+            </div>
+            <h3>k8s-microservice-cluster</h3>
+            <p>
+              Kubernetes klasterida ishlaydigan mikroservis arxitekturasi:
+              avtomatik masshtablash, Helm chart'lar va ingress konfiguratsiyasi.
+            </p>
+            <div class="tags tags-sm">
+              <span class="tag">Kubernetes</span>
+              <span class="tag">Helm</span>
+              <span class="tag">Nginx Ingress</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link">GitHub →</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card-top">
+              <span class="repo-icon">⌥</span>
+              <span class="project-status status-progress">in_progress</span>
+            </div>
+            <h3>infra-as-code-aws</h3>
+            <p>
+              Terraform orqali AWS'da VPC, EC2 va S3 resurslarini avtomatik
+              yaratish va boshqarish uchun modul asosidagi infratuzilma kodi.
+            </p>
+            <div class="tags tags-sm">
+              <span class="tag">Terraform</span>
+              <span class="tag">AWS</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link">GitHub →</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card-top">
+              <span class="repo-icon">⌥</span>
+              <span class="project-status status-deployed">deployed</span>
+            </div>
+            <h3>monitoring-stack</h3>
+            <p>
+              Prometheus va Grafana asosida server va konteyner resurslarini
+              real vaqtda kuzatib boruvchi monitoring va alerting tizimi.
+            </p>
+            <div class="tags tags-sm">
+              <span class="tag">Prometheus</span>
+              <span class="tag">Grafana</span>
+              <span class="tag">Docker Compose</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link">GitHub →</a>
+              <a href="#" class="proj-link">Demo →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEPLOY / EXPERIENCE ============ -->
+    <section class="section section-alt" id="experience">
+      <div class="section-inner">
+        <p class="stage-label">STAGE 04 — DEPLOY</p>
+        <h2 class="section-title">Tajriba va ta'lim</h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2026 — hozirgi kun</span>
+              <h3>DevOps yo'nalishi bo'yicha chuqurlashtirilgan ta'lim</h3>
+              <p>Docker, Kubernetes, CI/CD va bulutli infratuzilma bo'yicha amaliy kurslar va loyihalar ustida ishlash.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2024 — 2025</span>
+              <h3>Linux va tarmoq asoslari</h3>
+              <p>Server administratsiyasi, Bash skriptlash va tarmoq protokollari bo'yicha bilim va ko'nikmalarni
+                mustahkamlash.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2023 — 2024</span>
+              <h3>Dasturlash asoslari</h3>
+              <p>Python va Git bilan tanishish, birinchi avtomatlashtirish skriptlarini yozish.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MONITOR / CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="section-inner">
+        <p class="stage-label">STAGE 05 — MONITOR</p>
+        <h2 class="section-title">Bog'lanish</h2>
+        <p class="section-sub">Loyiha yoki hamkorlik bo'yicha yozing — javob tez keladi</p>
+
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <div class="log-header">
+              <span class="terminal-dots"><span></span><span></span><span></span></span>
+              <span>~/contact.sh</span>
+            </div>
+            <div class="contact-links">
+              <a href="mailto:avazfayzullayev600@gmail.com" class="contact-row">
+                <span class="contact-key">email</span>
+                <span class="contact-val">avazfayzullayev600@gmail.com</span>
+              </a>
+              <a href="https://github.com/avazpro" target="_blank" rel="noopener" class="contact-row">
+                <span class="contact-key">github</span>
+                <span class="contact-val">https://github.com/avazpro</span>
+              </a>
+              <a href="https://linkedin.com/in/avazfayzullayev" target="_blank" rel="noopener" class="contact-row">
+                <span class="contact-key">linkedin</span>
+                <span class="contact-val">linkedin.com/in/avazfayzullayev</span>
+              </a>
+              <a href="https://t.me/andrewsh00" target="_blank" rel="noopener" class="contact-row">
+                <span class="contact-key">telegram</span>
+                <span class="contact-val">@andrewsh00</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/xyegevok"
+          method="POST">
+            <label for="cf-name">Ismingiz</label>
+            <input type="text" id="cf-name" name="name" placeholder="Ismingizni kiriting" required>
+
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" placeholder="email@example.com" required>
+
+            <label for="cf-message">Xabar</label>
+            <textarea id="cf-message" name="message" rows="4" placeholder="Xabaringizni yozing..." required></textarea>
+
+            <button type="submit" class="btn btn-primary">./xabar_yuborish.sh</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- 
+            <form
+  action="https://formspree.io/f/xyegevok"
+  method="POST"
+>
+  <label>
+    Your email:
+    <input type="email" name="email">
+  </label>
+  <label>
+    Your message:
+    <textarea name="message"></textarea>
+  </label>
+  your other form fields go here -->
+  <!-- <button type="submit">Send</button> -->
+<!-- </form> -->
+           <!-- -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-inner footer-inner">
+      <p>&copy; <span id="year"></span> Avaz Fayzullayev — barcha huquqlar himoyalangan</p>
+      <p class="footer-badge">
+        <span class="ci-dot ci-pass"></span> pipeline: <strong>all systems operational</strong>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
