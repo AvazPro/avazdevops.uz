@@ -1,4 +1,4 @@
-# Aziz Karimov — DevOps Portfolio
+# Avaz Fayzullayev — DevOps Portfolio
 
 Bitta sahifali (single-page), zamonaviy DevOps mavzusidagi portfolio sayt.
 
