@@ -1,190 +1,367 @@
 // =========================================================
 // Yil — footer
 // =========================================================
-document.getElementById('year').textContent = new Date().getFullYear();
+
+const yearElement = document.getElementById('year');
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
 
 // =========================================================
 // Reduced motion tekshiruvi
 // =========================================================
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+).matches;
+
 
 // =========================================================
 // Hero terminal — "typing" effekti
 // =========================================================
+
 function typeHeroCommand() {
-  const el = document.getElementById('typedCmd');
-  const output = document.getElementById('termOutput');
-  const cursor = document.getElementById('cursor');
-  if (!el) return;
+    const el = document.getElementById('typedCmd');
+    const output = document.getElementById('termOutput');
+    const cursor = document.getElementById('cursor');
 
-  const command = 'whoami --verbose';
+    if (!el || !output) return;
 
-  if (prefersReducedMotion) {
-    el.textContent = command;
-    output.hidden = false;
-    return;
-  }
+    const command = 'whoami --verbose';
 
-  let i = 0;
-  function typeNext() {
-    if (i <= command.length) {
-      el.textContent = command.slice(0, i);
-      i++;
-      setTimeout(typeNext, 55);
-    } else {
-      setTimeout(() => {
+    if (prefersReducedMotion) {
+        el.textContent = command;
         output.hidden = false;
-        cursor.style.display = 'none';
-      }, 300);
+
+        if (cursor) {
+            cursor.style.display = 'none';
+        }
+
+        return;
     }
-  }
-  typeNext();
+
+    let i = 0;
+
+    function typeNext() {
+        if (i <= command.length) {
+            el.textContent = command.slice(0, i);
+            i++;
+
+            setTimeout(typeNext, 55);
+        } else {
+            setTimeout(() => {
+                output.hidden = false;
+
+                if (cursor) {
+                    cursor.style.display = 'none';
+                }
+            }, 300);
+        }
+    }
+
+    typeNext();
 }
+
 
 // =========================================================
 // Mobil menyu
 // =========================================================
+
 const navToggle = document.getElementById('navToggle');
 const pipelineNav = document.querySelector('.pipeline-nav');
 
-if (navToggle) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = pipelineNav.classList.toggle('nav-open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-  });
+if (navToggle && pipelineNav) {
 
-  document.querySelectorAll('.pipeline-stages a').forEach(link => {
-    link.addEventListener('click', () => {
-      pipelineNav.classList.remove('nav-open');
-      navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.addEventListener('click', () => {
+        const isOpen =
+            pipelineNav.classList.toggle('nav-open');
+
+        navToggle.setAttribute(
+            'aria-expanded',
+            String(isOpen)
+        );
     });
-  });
+
+    document
+        .querySelectorAll('.pipeline-stages a')
+        .forEach(link => {
+
+            link.addEventListener('click', () => {
+                pipelineNav.classList.remove('nav-open');
+
+                navToggle.setAttribute(
+                    'aria-expanded',
+                    'false'
+                );
+            });
+
+        });
 }
 
+
 // =========================================================
-// Scroll-reveal — bo'limlarni asta ko'rsatish
+// Scroll-reveal
 // =========================================================
+
 function initScrollReveal() {
-  const targets = document.querySelectorAll(
-    '.about-grid, .skills-grid .skill-card, .projects-grid .project-card, .timeline-item, .contact-grid'
-  );
-  targets.forEach(t => t.classList.add('reveal'));
 
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    targets.forEach(t => t.classList.add('is-visible'));
-    return;
-  }
+    const targets = document.querySelectorAll(
+        '.about-grid, .skills-grid .skill-card, .projects-grid .project-card, .timeline-item, .contact-grid'
+    );
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
+    targets.forEach(target => {
+        target.classList.add('reveal');
     });
-  }, { threshold: 0.15 });
 
-  targets.forEach(t => observer.observe(t));
-}
-
-// =========================================================
-// Aktiv nav bosqichini ta'kidlash (scroll-spy)
-// =========================================================
-function initScrollSpy() {
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.pipeline-stages a');
-
-  if (!('IntersectionObserver' in window)) return;
-
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const id = entry.target.getAttribute('id');
-      const link = document.querySelector(`.pipeline-stages a[href="#${id}"]`);
-      if (!link) return;
-      if (entry.isIntersecting) {
-        navLinks.forEach(l => l.classList.remove('is-active'));
-        link.classList.add('is-active');
-      }
-    });
-  }, { rootMargin: '-40% 0px -50% 0px' });
-
-  sections.forEach(s => spy.observe(s));
-}
-
-// =========================================================
-// Kontakt formasi — demo yuborish (backend bo'lmagani uchun)
-// =========================================================
-// =========================================================
-// Kontakt formasi — email backend
-// =========================================================
-// Agar o'zingizning backend serveringizni deploy qilgan bo'lsangiz,
-// shu yerga uning to'liq manzilini yozing (masalan: 'https://api.avazdevops.uz/api/contact').
-// Bo'sh qoldirilsa, forma avtomatik ravishda Formspree'ga (index.html'dagi
-// action="...") murojaat qiladi.
-const CUSTOM_BACKEND_URL = '';
-
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const status = document.getElementById('formStatus');
-    const btn = contactForm.querySelector('button[type="submit"]');
-    const originalBtnText = btn.textContent;
-
-    btn.textContent = './yuborilmoqda...';
-    btn.disabled = true;
-    status.textContent = '';
-    status.classList.remove('form-status-error');
-
-    const usingCustomBackend = Boolean(CUSTOM_BACKEND_URL);
-    const endpoint = usingCustomBackend ? CUSTOM_BACKEND_URL : contactForm.action;
-
-    try {
-      let response;
-      if (usingCustomBackend) {
-        // O'z backend'imizga JSON formatda yuboramiz
-        const payload = Object.fromEntries(new FormData(contactForm).entries());
-        response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+    if (
+        prefersReducedMotion ||
+        !('IntersectionObserver' in window)
+    ) {
+        targets.forEach(target => {
+            target.classList.add('is-visible');
         });
-      } else {
-        // Formspree'ga standart FormData formatida yuboramiz
-        response = await fetch(endpoint, {
-          method: 'POST',
-          body: new FormData(contactForm),
-          headers: { 'Accept': 'application/json' }
-        });
-      }
 
-      const data = await response.json().catch(() => null);
-
-      if (response.ok) {
-        status.textContent = '[OK] Xabar muvaffaqiyatli yuborildi. Tez orada javob beraman!';
-        contactForm.reset();
-      } else {
-        const errMsg = usingCustomBackend
-          ? (data && data.error) || 'Nomalum xatolik yuz berdi.'
-          : (data && data.errors ? data.errors.map(err => err.message).join(', ') : 'Nomalum xatolik yuz berdi.');
-        status.textContent = `[ERROR] Xabar yuborilmadi: ${errMsg}`;
-        status.classList.add('form-status-error');
-      }
-    } catch (err) {
-      status.textContent = '[ERROR] Internet aloqasi bilan muammo. Birozdan so\'ng qayta urinib ko\'ring.';
-      status.classList.add('form-status-error');
-    } finally {
-      btn.textContent = originalBtnText;
-      btn.disabled = false;
+        return;
     }
-  });
+
+    const observer = new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        'is-visible'
+                    );
+
+                    observer.unobserve(
+                        entry.target
+                    );
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.15
+        }
+    );
+
+    targets.forEach(target => {
+        observer.observe(target);
+    });
 }
+
+
+// =========================================================
+// Aktiv nav bosqichini ta'kidlash — scroll-spy
+// =========================================================
+
+function initScrollSpy() {
+
+    const sections = document.querySelectorAll(
+        'main section[id]'
+    );
+
+    const navLinks = document.querySelectorAll(
+        '.pipeline-stages a'
+    );
+
+    if (!('IntersectionObserver' in window)) {
+        return;
+    }
+
+    const spy = new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                const id =
+                    entry.target.getAttribute('id');
+
+                const link = document.querySelector(
+                    `.pipeline-stages a[href="#${id}"]`
+                );
+
+                if (!link) return;
+
+                if (entry.isIntersecting) {
+
+                    navLinks.forEach(navLink => {
+                        navLink.classList.remove(
+                            'is-active'
+                        );
+                    });
+
+                    link.classList.add(
+                        'is-active'
+                    );
+                }
+
+            });
+
+        },
+        {
+            rootMargin: '-40% 0px -50% 0px'
+        }
+    );
+
+    sections.forEach(section => {
+        spy.observe(section);
+    });
+}
+
+
+// =========================================================
+// Kontakt formasi — o'z backendimiz
+// =========================================================
+
+function initContactForm() {
+
+    const contactForm =
+        document.getElementById('contactForm');
+
+    if (!contactForm) return;
+
+    contactForm.addEventListener(
+        'submit',
+        async event => {
+
+            event.preventDefault();
+
+            const status =
+                document.getElementById('formStatus');
+
+            const button =
+                contactForm.querySelector(
+                    'button[type="submit"]'
+                );
+
+            if (!status || !button) return;
+
+            const originalButtonText =
+                button.textContent;
+
+            // Buttonni bloklash
+            button.disabled = true;
+
+            button.textContent =
+                './yuborilmoqda...';
+
+            // Eski statusni tozalash
+            status.textContent = '';
+
+            status.classList.remove(
+                'form-status-error'
+            );
+
+            try {
+
+                // Form ma'lumotlarini olish
+                const payload = {
+                    name:
+                        contactForm.elements.name.value.trim(),
+
+                    email:
+                        contactForm.elements.email.value.trim(),
+
+                    message:
+                        contactForm.elements.message.value.trim()
+                };
+
+
+                // =================================================
+                // MUHIM:
+                // Nginx -> /api/contact -> Backend :3001
+                // =================================================
+
+                const response = await fetch(
+                    '/api/contact',
+                    {
+                        method: 'POST',
+
+                        headers: {
+                            'Content-Type':
+                                'application/json'
+                        },
+
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+
+                // Backend javobini olish
+                const data =
+                    await response.json();
+
+
+                // Muvaffaqiyat
+                if (response.ok && data.ok) {
+
+                    status.textContent =
+                        '[OK] Xabar muvaffaqiyatli yuborildi. Tez orada javob beraman!';
+
+                    contactForm.reset();
+
+                    return;
+                }
+
+
+                // Backend xatosi
+                status.textContent =
+                    `[ERROR] ${
+                        data.error ||
+                        'Xabar yuborilmadi.'
+                    }`;
+
+                status.classList.add(
+                    'form-status-error'
+                );
+
+            } catch (error) {
+
+                console.error(
+                    'Contact form error:',
+                    error
+                );
+
+                status.textContent =
+                    '[ERROR] Backend bilan bog‘lanib bo‘lmadi.';
+
+                status.classList.add(
+                    'form-status-error'
+                );
+
+            } finally {
+
+                button.disabled = false;
+
+                button.textContent =
+                    originalButtonText;
+            }
+        }
+    );
+}
+
 
 // =========================================================
 // Init
 // =========================================================
-document.addEventListener('DOMContentLoaded', () => {
-  typeHeroCommand();
-  initScrollReveal();
-  initScrollSpy();
-});
+
+document.addEventListener(
+    'DOMContentLoaded',
+    () => {
+
+        typeHeroCommand();
+
+        initScrollReveal();
+
+        initScrollSpy();
+
+        initContactForm();
+
+    }
+);

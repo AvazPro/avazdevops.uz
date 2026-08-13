@@ -25,23 +25,6 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<!-- It's for formspree  -->
-<script>
-  window.formspree =
-    window.formspree ||
-    function () {
-      (formspree.q = formspree.q || []).push(arguments);
-    };
-
-  formspree('initForm', {
-    formElement: '#contactForm',
-    formId: 'xyegevok'
-  });
-</script>
-
-<script src="https://unpkg.com/@formspree/ajax@1" defer>
-</script>
-
 <body>
 
   <!-- ============ PIPELINE NAV ============ -->
@@ -432,7 +415,7 @@
             </div>
           </div>
 
-          <form class="contact-form" id="contactForm" action="https://formspree.io/f/xyegevok" method="POST">
+          <form class="contact-form" id="contactForm">
             <label for="cf-name">Ismingiz</label>
             <input type="text" id="cf-name" name="name" placeholder="Ismingizni kiriting" required>
 
@@ -442,7 +425,10 @@
             <label for="cf-message">Xabar</label>
             <textarea id="cf-message" name="message" rows="4" placeholder="Xabaringizni yozing..." required></textarea>
 
-            <button type="submit" class="btn btn-primary">./xabar_yuborish.sh</button>
+            <button type="submit" class="btn btn-primary">
+              ./xabar_yuborish.sh
+            </button>
+
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -459,7 +445,7 @@
     </div>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=2"></script>
 </body>
 
 </html>
