@@ -1,0 +1,18 @@
+services:
+  portfolio:
+    build: .
+    container_name: avaz-portfolio
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    container_name: avaz-portfolio-backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "3001:3001"
+    restart: unless-stopped

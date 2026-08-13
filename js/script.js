@@ -115,49 +115,71 @@ function initScrollSpy() {
 // Kontakt formasi — demo yuborish (backend bo'lmagani uchun)
 // =========================================================
 // =========================================================
-// Kontakt formasi — Formspree
+// Kontakt formasi — email backend
 // =========================================================
-const contactForm = document.getElementById('contactForm');
+// Agar o'zingizning backend serveringizni deploy qilgan bo'lsangiz,
+// shu yerga uning to'liq manzilini yozing (masalan: 'https://api.avazdevops.uz/api/contact').
+// Bo'sh qoldirilsa, forma avtomatik ravishda Formspree'ga (index.html'dagi
+// action="...") murojaat qiladi.
+const CUSTOM_BACKEND_URL = '';
 
+const contactForm = document.getElementById('contactForm');
 if (contactForm) {
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-
     const status = document.getElementById('formStatus');
     const btn = contactForm.querySelector('button[type="submit"]');
+    const originalBtnText = btn.textContent;
 
-    btn.disabled = true;
     btn.textContent = './yuborilmoqda...';
+    btn.disabled = true;
     status.textContent = '';
+    status.classList.remove('form-status-error');
+
+    const usingCustomBackend = Boolean(CUSTOM_BACKEND_URL);
+    const endpoint = usingCustomBackend ? CUSTOM_BACKEND_URL : contactForm.action;
 
     try {
-      const response = await fetch(contactForm.action, {
-        method: 'POST',
-        body: new FormData(contactForm),
-        headers: {
-          'Accept': 'application/json'
-        }
-      });
-
-      if (response.ok) {
-        status.textContent =
-          '[OK] Xabar muvaffaqiyatli yuborildi. Tez orada javob beraman!';
-
-        contactForm.reset();
+      let response;
+      if (usingCustomBackend) {
+        // O'z backend'imizga JSON formatda yuboramiz
+        const payload = Object.fromEntries(new FormData(contactForm).entries());
+        response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
       } else {
-        status.textContent =
-          '[ERROR] Xabar yuborilmadi. Qayta urinib ko‘ring.';
+        // Formspree'ga standart FormData formatida yuboramiz
+        response = await fetch(endpoint, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
       }
 
-    } catch (error) {
-      status.textContent =
-        '[ERROR] Internet yoki server bilan bog‘liq xatolik.';
-    }
+      const data = await response.json().catch(() => null);
 
-    btn.disabled = false;
-    btn.textContent = './xabar_yuborish.sh';
+      if (response.ok) {
+        status.textContent = '[OK] Xabar muvaffaqiyatli yuborildi. Tez orada javob beraman!';
+        contactForm.reset();
+      } else {
+        const errMsg = usingCustomBackend
+          ? (data && data.error) || 'Nomalum xatolik yuz berdi.'
+          : (data && data.errors ? data.errors.map(err => err.message).join(', ') : 'Nomalum xatolik yuz berdi.');
+        status.textContent = `[ERROR] Xabar yuborilmadi: ${errMsg}`;
+        status.classList.add('form-status-error');
+      }
+    } catch (err) {
+      status.textContent = '[ERROR] Internet aloqasi bilan muammo. Birozdan so\'ng qayta urinib ko\'ring.';
+      status.classList.add('form-status-error');
+    } finally {
+      btn.textContent = originalBtnText;
+      btn.disabled = false;
+    }
   });
 }
+
 // =========================================================
 // Init
 // =========================================================
